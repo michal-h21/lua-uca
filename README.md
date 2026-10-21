@@ -81,7 +81,7 @@ More samples of the library usage can be found in the source repository of this 
 in Lua by Herbert Voß. It has built-in `Lua-UCA` support starting with version
 `0.23`. The support can be requested using the `-u` option:
 
-     xindex -u -l no -c norsk filename.idx
+     xindex -l no -c norsk filename.idx
 
 ## Use with LuaJIT
 
