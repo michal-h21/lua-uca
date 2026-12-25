@@ -98,9 +98,14 @@ on how to use `lua-uca` to sort the index, bibliography and more in OpTeX.
 
 The simplest way to change the default sorting order is to use the
 `tailor_string` method of the `collator_obj` object. It updates the collator object using
-special syntax which is subset of the format used by the [Unicode locale data
+the rule syntax of the [Unicode locale data
 markup
-language](https://www.unicode.org/reports/tr35/tr35-collation.html#Orderings).
+language](https://www.unicode.org/reports/tr35/tr35-collation.html#Orderings),
+as in ICU: resets with `[before n]` and logical positions such as
+`[first variable]`, `*` lists, contexts (`|`) and expansions (`/`), and the
+settings `[strength n]`, `[alternate shifted]`, `[maxVariable punct]`,
+`[caseFirst upper]`, `[caseLevel on]`, `[backwards 2]`, `[normalization on]`,
+`[numericOrdering on]` and `[reorder Grek Latn]`.
 `[import cs]` adds the rules of a locale (with a type: `[import de-u-co-phonebk]`).
 
     collator_obj:tailor_string "&a<b"
@@ -184,6 +189,11 @@ The `numeric` option set to `true` sorts sequences of decimal digits by
 their numeric value, so that "a2" comes before "a10"; leading zeros are
 ignored. The rule setting `[numericOrdering on]` does the same.
 
+The `strength` option gives the number of levels compared: 1 (base letters
+only), 2 (also accents), 3 (also case and other variants) or 4 (also variable
+characters with `"shifted"`). By default, three levels are compared, and four
+with `"shifted"`.
+
 Strings that differ only in ignorable characters, or only in variable
 characters with `"blanked"`, are equal for the collator. Set the
 `identical_level` option to `true` to order them by their code points (in
@@ -258,7 +268,11 @@ The normalization method can be changed using the `collation.use_nfc()` and
 
 # What is missing
 
-- Special handling of CJK scripts.
+- Sets in `[suppressContractions]` and `[optimize]` with more than characters
+  and ranges (nested sets, properties).
+- Canonical closure of the rules: in strings that are not normalized to NFD
+  (with `use_nfc()`, or without normalization in stock Lua), tailored
+  characters may not get their tailored order.
 
 \iffalse
 # Copyright
