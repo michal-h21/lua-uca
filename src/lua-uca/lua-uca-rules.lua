@@ -1,3 +1,7 @@
+-- Ported from ICU (https://icu.unicode.org): (C) 2016 and later: Unicode,
+-- Inc. and others; Copyright (C) 2013-2015, International Business Machines
+-- Corporation and others. Under the Unicode License v3
+-- (https://www.unicode.org/license.txt; full text in LICENSE).
 -- parser of the CLDR collation rule syntax (UTS #35, Collation Rule Syntax),
 -- following ICU's CollationRuleParser (collationruleparser.cpp)
 -- rules.parse(text, checks) returns a list of items:

@@ -1,3 +1,7 @@
+-- Ported from ICU (https://icu.unicode.org): (C) 2016 and later: Unicode,
+-- Inc. and others; Copyright (C) 2013-2015, International Business Machines
+-- Corporation and others. Under the Unicode License v3
+-- (https://www.unicode.org/license.txt; full text in LICENSE).
 -- the tailoring builder, a port of ICU's CollationBuilder
 -- (collationbuilder.cpp), with CollationRootElements
 -- (collationrootelements.cpp) and CollationWeights (collationweights.cpp);
