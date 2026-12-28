@@ -1,5 +1,9 @@
 # Changelog
 
+2026-12-28 
+
+  - version `0.2` released
+
 2026-12-25
 
   - a lot of fixes from https://github.com/michal-h21/lua-uca/pull/8 
