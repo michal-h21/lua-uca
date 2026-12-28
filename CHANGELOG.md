@@ -2,18 +2,21 @@
 
 2026-12-25
 
-  - conforms to the Unicode Collation Algorithm (UTS #10) and uses CLDR's
-    root collation (Unicode 18.0.0), with many fixes; the `lua-uca-ducet`
-    module is renamed `lua-uca-root` (the old name still works).
-  - normalize to NFD by default when `lua-uni-normalize` is available (in LuaTeX).
-  - unknown script names and scripts listed twice in `reorder` are errors.
-  - added the collation rules of all CLDR locales: the `locale` option
-    (BCP 47 tags, with `-u-` keys) and `[import]`.
-  - added CLDR's full tailoring rule syntax.
-  - added the options `variable_weighting`, `max_variable`, `strength`,
-    `case_first`, `case_level`, `numeric`, `identical_level`, `han_order`,
-    and the `set` method.
-  - added the conformance tests.
+  - a lot of fixes from https://github.com/michal-h21/lua-uca/pull/8 
+    thanks to Udi Fogiel: 
+    - conforms to the Unicode Collation Algorithm (UTS #10) and uses CLDR's
+      root collation (Unicode 18.0.0), with many fixes; the `lua-uca-ducet`
+      module is renamed `lua-uca-root` (the old name still works).
+    - normalize to NFD by default when `lua-uni-normalize` is available (in LuaTeX).
+    - unknown script names and scripts listed twice in `reorder` are errors.
+    - added the collation rules of all CLDR locales: the `locale` option
+      (BCP 47 tags, with `-u-` keys) and `[import]`.
+    - added CLDR's full tailoring rule syntax.
+    - added the options `variable_weighting`, `max_variable`, `strength`,
+      `case_first`, `case_level`, `numeric`, `identical_level`, `han_order`,
+      and the `set` method.
+    - added the conformance tests.
+    
 
 2025-03-31
 
