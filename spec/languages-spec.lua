@@ -12,24 +12,24 @@ local tailoring_lib = require "lua-uca.lua-uca-tailoring"
 describe("Test language support", function()
   local czech = collator.new(ducet)
   it("should  support language setting", function()
-    ccaron = utf8.codepoint("č") 
-    local cweight = czech.codes[ccaron]
-    -- save primary weight before language rules have been applied
-    local first =  cweight.value[1][1]
+    local c, ccaron = czech:string_to_codepoints("c"), czech:string_to_codepoints("č")
+    local primary = function(codepoints) return czech:get_weights(codepoints, 1)[1][1] end
+    -- č has the primary weight of c before language rules have been applied
+    assert.truthy(primary(c) == primary(ccaron))
     -- apply Czech rules
     languages.cs(czech)
-    local cweight = czech.codes[ccaron]
-    -- primary weight with new rules
-    local second = cweight.value[1][1]
-    assert.truthy(first < second)
+    -- č has its own primary weight with the new rules
+    assert.truthy(primary(c) < primary(ccaron))
   end)
   it("should support the tailoring dsl", function()
     -- test tailoring dsl
     --
     tailoring_lib.tailor_string(czech,"&z<ž")
-    local z, zcaron = utf8.codepoint("z"), utf8.codepoint("ž")
-    local zweight, zcaronweight = czech.codes[z], czech.codes[zcaron]
-    assert.truthy(zcaronweight.value[1][1] - zweight.value[1][1] == 1)
+    local zweight = czech:get_weights(czech:string_to_codepoints("z"), 1)
+    local zcaronweight = czech:get_weights(czech:string_to_codepoints("ž"), 1)
+    local nextweight = czech:get_weights(czech:string_to_codepoints("ʒ"), 1)
+    -- ž is primary after z, before the next letter
+    assert.truthy(zweight[1][1] < zcaronweight[1][1] and zcaronweight[1][1] < nextweight[1][1])
   end)
   it("should find codepoints from weight", function()
     local codepoints = czech:string_to_codepoints("Chrobák")
@@ -92,4 +92,10 @@ describe("Test language support", function()
     assert.same(t, {"丁", "七", "一"})
   end)
 
+  it("tailored characters should get the case of their root collation elements", function()
+    -- Danish tailors ø and Ø after z, with uppercase first
+    local danish = languages.da(collator.new(ducet))
+    assert.truthy(danish:compare_strings("Øl", "øl"))
+    assert.truthy(danish:compare_strings("Ð", "ð"))
+  end)
 end)
