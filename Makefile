@@ -106,7 +106,6 @@ src/lua-uca/lua-uca-collations.lua: data/collation data/supplementalData.xml dat
 	mkdir -p src/lua-uca
 	texlua tools/make_collations.lua > $@
 
-.PHONY: test install conformance fetch
 
 conformance:
 	@test -d data/CollationTest || { echo "The conformance tests are missing, run make fetch"; exit 1; }
@@ -130,11 +129,11 @@ install:
 xindex: 
 	$(MAKE) -C $@
 
-build: $(DOC_PDF) $(DOC_SOURCES) $(lua_content) 
+build: $(DOC_PDF) $(DOC_SOURCES) $(lua_content) all
 	mkdir -p $(BUILD_DIR)/lua-uca/lua-uca
 	cp $(lua_content) $(BUILD_DIR)/lua-uca/lua-uca/
 	cp $(DOC_PDF) $(DOC_SOURCES) Makefile $(BUILD_DIR)/lua-uca/
 	@cd $(BUILD_DIR) && zip -r lua-uca.zip lua-uca
 
 
-.PHONY: all xindex build
+.PHONY: test install conformance fetch all xindex build
