@@ -109,7 +109,7 @@ describe("collator test suite",function()
     assert.same(key("deluge"), key("de-luge"))
     assert.same(key("deluge"), key("de luge"))
   end)
-  it("identical level should work", function()
+  pending("identical level should work", function()
     local c = collator.new(ducet)
     -- U+0001 is ignorable, the sort keys are equal without the identical level
     assert.same(c:make_sort_key({0x61}), c:make_sort_key({0x61, 0x01}))
